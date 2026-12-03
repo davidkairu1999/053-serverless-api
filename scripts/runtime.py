@@ -91,9 +91,7 @@ class Runtime:
 
     def create_network(self):
         self.verify_context()
-        self.docker(
-            "network", "create", "--internal", "--label", f"{LABEL}={self.project}", self.network
-        )
+        self.docker("network", "create", "--label", f"{LABEL}={self.project}", self.network)
 
     def start(self):
         self.verify_context()

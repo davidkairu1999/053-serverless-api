@@ -121,7 +121,7 @@ provides local HTTP event conversion. Neither tool establishes a real AWS deploy
   positively labeled images, with derived images before their parent. No global prune.
   Base-image and dependency caches are not application resources and are retained.
 - The RIE container uses UID/GID 10001, a read-only root filesystem, bounded memory/
-  CPU/PIDs, dropped capabilities and an owned internal network, with no host mounts.
+  CPU/PIDs, dropped capabilities and an owned dedicated bridge network, with no host mounts.
   SAM controls its own emulation container options; its actual isolation is checked
   and reported separately rather than assumed equivalent to the RIE hardening.
 - No authentication, persistence, idempotency key, authorizer, API custom domain,
