@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Project 053 local-only fictional catalog API; deployment is not authorized.
+Parameters:
+  FunctionImage:
+    Type: String
+    Default: p100-053-local-app:1.0.0
+    AllowedPattern: 'p100-053-[a-z0-9-]{1,40}-app:1\.0\.0'
+    Description: Explicitly built owned local image; no registry deployment.
+  FunctionArchitecture:
+    Type: String
+    Default: arm64
+    AllowedValues: [arm64, x86_64]
+Resources:
+  CatalogApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+  CatalogFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref FunctionImage
+      Architectures:
+        - !Ref FunctionArchitecture
+      Timeout: 10
+      MemorySize: 128
+      Events:
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CatalogApi
+            Path: /health
+            Method: GET
+            PayloadFormatVersion: '2.0'
+        Items:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CatalogApi
+            Path: /items
+            Method: GET
+            PayloadFormatVersion: '2.0'
+        Quote:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CatalogApi
+            Path: /quote
+            Method: POST
+            PayloadFormatVersion: '2.0'

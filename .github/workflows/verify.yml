@@ -1,0 +1,71 @@
+name: Verify serverless API locally
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: p100-053-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      P100_PROJECT: p100-053-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      P100_PORT: '18053'
+      P100_DOCKER_CONTEXT: default
+      SAM_CLI_TELEMETRY: '0'
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Reproducible isolated tooling installation
+        run: |
+          python -m venv .venv
+          python -m venv .sam-venv
+          .venv/bin/python -m pip --cache-dir .cache/pip install --require-hashes -r requirements-dev.txt
+          .sam-venv/bin/python -m pip --cache-dir .cache/pip install --require-hashes -r requirements-sam.txt
+          mkdir -p evidence .scratch/tmp
+      - name: Lint and format
+        run: |
+          .venv/bin/ruff check app scripts tests
+          .venv/bin/ruff format --check app scripts tests
+      - name: Unit tests, AWS API denial and measured coverage
+        run: .venv/bin/pytest --cov=app --cov-report=term-missing --cov-report=json:evidence/coverage.json --junitxml=evidence/unit-tests.xml
+      - name: Dependency consistency and audits
+        env:
+          PIP_CACHE_DIR: .cache/pip
+        run: |
+          .venv/bin/python -m pip check
+          .sam-venv/bin/python -m pip check
+          .venv/bin/pip-audit --disable-pip --no-deps --require-hashes -r requirements-dev.txt --format json --output evidence/development-audit.json
+          .venv/bin/pip-audit --disable-pip --no-deps --require-hashes -r requirements-sam.txt --format json --output evidence/sam-audit.json
+      - name: Offline SAM template validation
+        run: .venv/bin/python scripts/sam_tool.py validate | tee evidence/sam-validation.txt
+      - name: Actual Lambda RIE invocation and SAM local HTTP
+        run: .venv/bin/python scripts/verify_runtime.py | tee evidence/runtime-demo.txt
+      - name: Bounded image and configuration scan
+        run: .venv/bin/python scripts/scan.py
+      - name: Destroy owned resources and verify cleanup
+        if: always()
+        run: |
+          mkdir -p evidence
+          python scripts/runtime.py destroy > evidence/final-resources.json
+          python -c 'import json; assert not any(json.load(open("evidence/final-resources.json")).values())'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: project-053-verification-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

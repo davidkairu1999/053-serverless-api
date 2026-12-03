@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /quote",
+  "rawPath": "/quote",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/quote"
+    }
+  },
+  "body": "{\"items\":[{\"sku\":\"notebook\",\"quantity\":2},{\"sku\":\"pencil\",\"quantity\":3}]}",
+  "isBase64Encoded": false
+}

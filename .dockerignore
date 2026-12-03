@@ -1,0 +1,14 @@
+.git
+.venv
+.sam-venv
+.scratch
+.cache
+.tools
+.pytest_cache
+.ruff_cache
+.coverage
+__pycache__
+evidence
+docs
+tests
+.env*

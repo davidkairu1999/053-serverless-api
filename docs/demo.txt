@@ -1,0 +1,23 @@
+Project 053 — actual Python handler demonstration with fictional data
+Scope: direct handler calls; this is not Lambda runtime emulation or AWS deployment.
+
+GET /health -> 200
+{"data": {"service": "p100-053-serverless-api", "status": "ok", "version": "1.0.0"}}
+
+GET /items -> 200
+{"data": {"currency": "USD", "items": [{"name": "Fictional pocket notebook", "price_cents": 1299, "sku": "notebook"}, {"name": "Fictional graphite pencil", "price_cents": 199, "sku": "pencil"}, {"name": "Fictional sticker pack", "price_cents": 349, "sku": "stickers"}]}}
+
+POST /quote: 2 notebooks + 3 pencils -> 200
+{"data": {"currency": "USD", "lines": [{"line_total_cents": 2598, "name": "Fictional pocket notebook", "quantity": 2, "sku": "notebook", "unit_price_cents": 1299}, {"line_total_cents": 597, "name": "Fictional graphite pencil", "quantity": 3, "sku": "pencil", "unit_price_cents": 199}], "total_cents": 3195}}
+
+POST /quote: boolean quantity -> 422
+{"error": {"code": "invalid_quantity", "message": "Quantity must be an integer from 1 to 100."}}
+
+POST /quote: 4097-byte body -> 413
+{"error": {"code": "payload_too_large", "message": "Request body exceeds 4096 bytes."}}
+
+Invalid v1 event -> 400
+{"error": {"code": "invalid_event", "message": "Expected a valid HTTP API payload version 2.0 event."}}
+
+Runtime emulation and SAM HTTP routing evidence: pending separate Docker verification.
+Reserved local DynamoDB-compatible adapter: unimplemented; personal learning pending.

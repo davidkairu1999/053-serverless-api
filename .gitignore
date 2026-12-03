@@ -1,0 +1,16 @@
+.venv/
+.sam-venv/
+.cache/
+.scratch/
+.tools/
+.aws-sam/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.coverage
+evidence/
+.env
+.env.*
+.DS_Store
+*.log
