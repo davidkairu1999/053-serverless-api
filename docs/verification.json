@@ -3,7 +3,7 @@
   "date": "2026-12-03",
   "platform": "macOS arm64",
   "python": "3.12.2",
-  "tests_passed": 142,
+  "tests_passed": 153,
   "tests_skipped": 0,
   "coverage": {
     "covered_lines": 142,
@@ -31,6 +31,7 @@
     "pip_check_development": "PASS",
     "pip_check_sam": "PASS",
     "sam_validate_lint": "PASS",
+    "pinned_sam_nonroot_build_compatibility": "PASS - generated build instructions and final UID checked; actual SAM HTTP pending CI",
     "actual_handler_demo": "PASS"
   },
   "sam_version": "1.174.1",

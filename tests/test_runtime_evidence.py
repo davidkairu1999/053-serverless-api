@@ -75,3 +75,17 @@ def test_sam_diagnostics_only_publish_fixed_classifications(tmp_path):
 
 def test_absent_sam_log_does_not_invent_diagnostics(tmp_path):
     assert verify_runtime.sam_diagnostics(tmp_path / "missing") == {"available": False}
+
+
+def test_sam_diagnostics_export_only_known_exception_and_module_fields(tmp_path):
+    path = tmp_path / "sam.log"
+    path.write_text(
+        '  File "/private/SYNTHETIC_PRIVATE_VALUE/samcli/local/docker/lambda_image.py", line 520\n'
+        "ImageBuildException: Operation not permitted: SYNTHETIC_PRIVATE_VALUE\n"
+        "Authorization: Bearer SYNTHETIC_PRIVATE_VALUE\n"
+    )
+    result = verify_runtime.sam_diagnostics(path)
+    assert "SYNTHETIC_PRIVATE_VALUE" not in json.dumps(result)
+    assert result["exception_types"] == ["ImageBuildException"]
+    assert result["sam_frames"] == [{"module": "local/docker/lambda_image.py", "line": 520}]
+    assert result["classifications"] == ["A build/runtime ownership operation was not permitted."]

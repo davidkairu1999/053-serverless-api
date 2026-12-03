@@ -19,7 +19,7 @@ an isolated hash-locked environment with empty owned AWS config, disabled metada
 and telemetry, owned global-state directory, clean Docker client config and a
 tested process-only denial of AWS SDK resource operations.
 
-Observed local results: **142 tests passed**, no skips; application statements
+Observed local results: **153 tests passed**, no skips; application statements
 142/142 and branches 68/68 covered; Ruff lint/format and both pip consistency checks
 passed. SAM 1.174.1 template lint passed. Audits found zero known vulnerabilities
 in 35 locked development packages and 83 locked SAM packages. The synthetic demo
@@ -31,6 +31,13 @@ owned-label/nonroot/loopback inspection and scoped cleanup. Its failure-injectio
 tests establish that a failed cleanup or SAM shutdown cannot be reported as PASS,
 and failed evidence is still written. Actual runtime results, image/configuration
 scan findings and final resource lists remain pending.
+
+The pinned SAM generated-image build requires a documented, process-local
+compatibility adapter for a nonroot base image: only the verified RAPID build
+instructions run as root, and the final image USER remains 10001:10001. Version,
+generator-source hash, complete instruction shape, and owned image scope are
+checked before adaptation. The real emulator and AWS API-denial guard are
+unchanged; actual nonroot SAM HTTP execution must still pass the next CI run.
 
 Documentation: [README](../README.md), [architecture](architecture.md),
 [learning guide](learning-guide.md), [verification](verification.md),

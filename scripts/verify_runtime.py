@@ -103,7 +103,33 @@ def sam_diagnostics(path):
         "prohibits AWS SDK resource API calls": "The AWS API guard blocked a resource call.",
         "Docker is not reachable": "SAM could not connect to the selected local Docker socket.",
         "exec format error": "The image/runtime architecture did not match the Docker engine.",
+        "Operation not permitted": "A build/runtime ownership operation was not permitted.",
+        "returned a non-zero code": "SAM's generated Docker image build command failed.",
+        "Error building container image": "SAM could not build its local RAPID image.",
+        "requires a container runtime": "SAM could not reach a supported local container runtime.",
+        "No such option": "The pinned SAM CLI rejected an option.",
+        "Invalid value for": "The pinned SAM CLI rejected an option value.",
+        "compatibility guard refused startup": "Pinned SAM compatibility checks refused startup.",
+        "No APIs connected": "The local template did not expose an HTTP API route.",
     }
+    exception_types = (
+        "ImageBuildException",
+        "ContainerNotStartableException",
+        "InvalidSamDocumentException",
+        "DockerDistributionAPIError",
+        "DockerException",
+        "APIError",
+        "PermissionError",
+        "FileNotFoundError",
+        "RuntimeError",
+        "ValueError",
+        "KeyError",
+        "TypeError",
+        "NoCredentialsError",
+        "EndpointConnectionError",
+        "ConnectionError",
+    )
+    frames = re.findall(r"samcli/([a-zA-Z0-9_/]+\.py)[\"'], line ([0-9]{1,6})", text)
     return {
         "available": True,
         "inspected_bytes": len(content),
@@ -111,6 +137,10 @@ def sam_diagnostics(path):
         "classifications": [
             message for pattern, message in patterns.items() if pattern.lower() in text.lower()
         ],
+        "exception_types": [
+            name for name in exception_types if re.search(r"\b" + name + r"\b", text)
+        ],
+        "sam_frames": [{"module": module, "line": int(line)} for module, line in frames[-12:]],
         "raw_log_published": False,
     }
 

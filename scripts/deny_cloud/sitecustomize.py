@@ -4,7 +4,10 @@ Registry image downloads use Docker, not AWS credentials. This process-only guar
 does not modify boto libraries or global Python configuration.
 """
 
+import os
+
 import botocore.client
+from nonroot_build import install
 
 
 def deny_api_call(_client, _operation_name, _api_params):
@@ -12,3 +15,11 @@ def deny_api_call(_client, _operation_name, _api_params):
 
 
 botocore.client.BaseClient._make_api_call = deny_api_call
+
+# Both safeguards are process-local. Refuse startup if the pinned compatibility
+# integration no longer matches; never silently continue with altered semantics.
+try:
+    install()
+except Exception:
+    os.write(2, b"Project 053 SAM compatibility guard refused startup.\n")
+    os._exit(78)

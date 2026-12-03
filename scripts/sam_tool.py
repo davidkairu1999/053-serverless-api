@@ -119,9 +119,11 @@ def validate():
 
 
 def start_api(image, architecture, network, port, docker_host, log):
+    layers = owned_directory(".scratch/sam-layers")
     return subprocess.Popen(
         [
             sam_command(),
+            "--debug",
             "local",
             "start-api",
             "--template",
@@ -136,6 +138,9 @@ def start_api(image, architecture, network, port, docker_host, log):
             network,
             "--warm-containers",
             "EAGER",
+            "--no-watch",
+            "--layer-cache-basedir",
+            str(layers),
             "--skip-pull-image",
             "--region",
             "us-east-1",

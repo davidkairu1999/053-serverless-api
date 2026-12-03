@@ -41,6 +41,22 @@ process-only `sitecustomize` hook replaces Botocore's resource API dispatcher wi
 a denial before transport. `sam validate --lint` consumes schemas locally. An
 unexpected need for an AWS resource API fails rather than contacting it.
 
+SAM 1.174.1 generates a RAPID image Dockerfile with `ADD` followed by `mv/chmod`.
+Those build steps assume root and conflict with the application's explicit UID
+10001. A narrowly scoped process-local compatibility adapter checks the exact
+SAM version, SHA-256 of the generator source, owned image prefix, empty layers,
+architecture, and complete generated Dockerfile shape. It inserts root only for
+SAM's unchanged build instructions, then restores `USER 10001:10001` as the final
+instruction. Installed SAM files and the actual RAPID executable are unchanged;
+runtime ownership checks remain mandatory. Unexpected versions, source, images,
+layers, or instruction shapes are rejected. This pinned integration requires
+review when SAM changes and is not represented as unmodified upstream behavior.
+
+SAM's layer cache is explicitly under `.scratch/sam-layers`, file watching is
+disabled for the bounded verification, and debug logs remain private scratch.
+Published diagnostics contain only fixed classifications, allowlisted exception
+types, and SAM module/line locations, never raw log lines or environment values.
+
 `scripts/runtime.py` uses an explicit Docker context only after checking that its
 endpoint is a local Unix socket. All managed resources carry the exact instance
 label; public ports use loopback. Creation refuses an already running owned stack.
