@@ -60,3 +60,9 @@ and native x86_64 containers; the Mac's handler and template checks must not be
 described as container execution. No actual AWS deployment or cloud expenditure is
 authorized or verified. The release checkpoint must supply the eventual exact SHA
 and matching successful CI URL before this project can be classified Implemented.
+
+## Observed actual RIE and SAM runtime — 2026-12-03
+
+[Run 47226030407](https://github.com/davidkairu1999/053-serverless-api/actions/runs/47226030407) passed on `132ac1404645fd6da8f91fc223e7bf438b5ef340`: all 153 tests, six real RIE invocations and four real SAM HTTP requests. The quote returned exact integer cents; malformed events, invalid quantities and oversized payloads returned the expected contracts. The actual SAM generated image/container retained ownership labels, UID 10001, nonprivileged mode and loopback-only published ports. Final owned container, network and image inventories were empty. AWS SDK calls remained denied; this is not an AWS deployment.
+
+Trivy 0.77.0 observed 10 high, 6 medium and 1 low application-image findings, all with listed fixes, plus one low Dockerfile missing-healthcheck finding. The Dockerfile now pins the reported fixed RPM/sqlite package versions, removes unused pip, and supplies a TCP liveness probe. Functional readiness is established by real invocation/routing checks, not the TCP probe. The final exact-commit scan and release are anchored by the [batch checkpoint](https://github.com/davidkairu1999/project100-index/blob/main/docs/batch-051-060-releases.json); this observed snapshot remains source-bound.

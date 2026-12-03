@@ -31,7 +31,7 @@
     "pip_check_development": "PASS",
     "pip_check_sam": "PASS",
     "sam_validate_lint": "PASS",
-    "pinned_sam_nonroot_build_compatibility": "PASS - generated build instructions and final UID checked; actual SAM HTTP pending CI",
+    "pinned_sam_nonroot_build_compatibility": "PASS - actual SAM runtime remained nonroot, unprivileged, labeled and loopback-only",
     "actual_handler_demo": "PASS"
   },
   "sam_version": "1.174.1",
@@ -49,22 +49,129 @@
     }
   },
   "runtime": {
-    "lambda_rie": "PENDING - Docker unavailable on this Mac",
-    "sam_local_http": "PENDING - isolated Linux CI required",
-    "container_build": "PENDING",
-    "image_scan": "PENDING",
-    "configuration_scan": "PENDING",
-    "resource_cleanup": "PENDING"
+    "lambda_rie": "PASS - six actual Linux CI invocations",
+    "sam_local_http": "PASS - four actual Linux CI HTTP routes",
+    "container_build": "PASS",
+    "resource_cleanup": "PASS - containers, networks and owned images absent",
+    "image_scan": "Observed 17 fixable findings; Dockerfile now pins listed OS fixes and removes unused pip; final scan recorded in batch checkpoint",
+    "configuration_scan": "Observed one low missing-healthcheck finding; TCP liveness probe now supplied"
   },
   "publication": {
-    "sha": null,
-    "ci_url": null,
-    "result": "PENDING"
+    "observed_sha": "132ac1404645fd6da8f91fc223e7bf438b5ef340",
+    "observed_ci_url": "https://github.com/davidkairu1999/053-serverless-api/actions/runs/47226030407",
+    "final_release": "See batch release checkpoint for exact final published SHA and matching run"
   },
   "learning": {
     "documentationReviewed": false,
     "personalWalkthrough": false,
     "independentChange": false
   },
-  "reserved_challenge": "Local DynamoDB-compatible persistence adapter with an isolated emulator; unimplemented."
+  "reserved_challenge": "Local DynamoDB-compatible persistence adapter with an isolated emulator; unimplemented.",
+  "observed_ci": {
+    "sha": "132ac1404645fd6da8f91fc223e7bf438b5ef340",
+    "url": "https://github.com/davidkairu1999/053-serverless-api/actions/runs/47226030407",
+    "runtime": {
+      "project": "053",
+      "result": "PASS",
+      "location": "local Docker engine",
+      "cloud_deployed": false,
+      "rie_checks": [
+        {
+          "case": "health",
+          "status": 200
+        },
+        {
+          "case": "catalog",
+          "status": 200
+        },
+        {
+          "case": "exact quote",
+          "status": 200
+        },
+        {
+          "case": "invalid quantity",
+          "status": 422
+        },
+        {
+          "case": "oversized body",
+          "status": 413
+        },
+        {
+          "case": "malformed event",
+          "status": 400
+        }
+      ],
+      "sam_http_checks": [
+        {
+          "case": "health",
+          "status": 200
+        },
+        {
+          "case": "catalog",
+          "status": 200
+        },
+        {
+          "case": "quote",
+          "status": 200
+        },
+        {
+          "case": "invalid quantity",
+          "status": 422
+        }
+      ],
+      "cleanup": {
+        "result": "PASS",
+        "containers": 0,
+        "networks": 0,
+        "image_note": "Owned images retained for the next scan/destroy steps."
+      },
+      "errors": [],
+      "architecture": "x86_64",
+      "container": {
+        "state": "running",
+        "user": "10001:10001",
+        "read_only": true,
+        "privileged": false,
+        "host_directory_mounts": 0,
+        "published_address": "127.0.0.1:18053"
+      },
+      "sam_ownership": {
+        "containers": 1,
+        "image_and_container_labels_verified": true,
+        "nonroot": true,
+        "privileged": false,
+        "published_ports_loopback": true
+      }
+    },
+    "scans": {
+      "archive_sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+      "config": {
+        "exit_code": 0,
+        "findings_by_severity": {
+          "LOW": 1
+        },
+        "results": 1,
+        "status": "scanned"
+      },
+      "config_scope": "Dockerfile; SAM template separately validated with sam validate --lint",
+      "image": {
+        "exit_code": 0,
+        "findings_by_severity": {
+          "HIGH": 10,
+          "LOW": 1,
+          "MEDIUM": 6
+        },
+        "results": 3,
+        "status": "scanned"
+      },
+      "policy": "informational findings; unavailable scans explicitly reported",
+      "scanner": "Trivy",
+      "version": "0.77.0"
+    },
+    "final_resources": {
+      "container": [],
+      "image": [],
+      "network": []
+    }
+  }
 }

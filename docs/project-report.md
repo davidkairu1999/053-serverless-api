@@ -55,3 +55,7 @@ bounded UTF-8/base64 handling and integer-cent arithmetic; verified 142 local te
 full measured application statement/branch coverage and credential-isolated SAM
 template validation. Container execution and publication are not yet included in
 this draft's claims. No personal mastery or production cloud operation is claimed.
+
+## Verified runtime evidence
+
+The source-bound Linux run in [verification.md](verification.md) passed genuine Lambda RIE and SAM HTTP routing, including the nonroot build compatibility path and empty final inventories. Final exact-commit publication evidence is maintained in the batch checkpoint. The earlier local-only PARTIAL assessment describes the authoring checkpoint; it is not the final release result. Personal review and the independent persistence challenge remain pending.
