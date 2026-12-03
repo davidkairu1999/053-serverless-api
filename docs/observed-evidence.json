@@ -1,0 +1,175 @@
+{
+  "project": "053",
+  "observed_source_sha": "d6447d007def83ed08fc4605ecbb51797e0e8b0f",
+  "ci_run": 47228229039,
+  "review_status": "PASS: runtime, audits, scans and final empty inventories reviewed",
+  "dependency_audits": {
+    "sam-audit": {
+      "distributions": 83,
+      "known_vulnerabilities": 0
+    },
+    "development-audit": {
+      "distributions": 35,
+      "known_vulnerabilities": 0
+    }
+  },
+  "runtime": {
+    "project": "053",
+    "result": "PASS",
+    "location": "local Docker engine",
+    "cloud_deployed": false,
+    "rie_checks": [
+      {
+        "case": "health",
+        "status": 200
+      },
+      {
+        "case": "catalog",
+        "status": 200
+      },
+      {
+        "case": "exact quote",
+        "status": 200
+      },
+      {
+        "case": "invalid quantity",
+        "status": 422
+      },
+      {
+        "case": "oversized body",
+        "status": 413
+      },
+      {
+        "case": "malformed event",
+        "status": 400
+      }
+    ],
+    "sam_http_checks": [
+      {
+        "case": "health",
+        "status": 200
+      },
+      {
+        "case": "catalog",
+        "status": 200
+      },
+      {
+        "case": "quote",
+        "status": 200
+      },
+      {
+        "case": "invalid quantity",
+        "status": 422
+      }
+    ],
+    "cleanup": {
+      "result": "PASS",
+      "containers": 0,
+      "networks": 0,
+      "image_note": "Owned images retained for the next scan/destroy steps."
+    },
+    "errors": [],
+    "architecture": "x86_64",
+    "container": {
+      "state": "running",
+      "user": "10001:10001",
+      "read_only": true,
+      "privileged": false,
+      "host_directory_mounts": 0,
+      "published_address": "127.0.0.1:18053"
+    },
+    "sam_ownership": {
+      "containers": 1,
+      "image_and_container_labels_verified": true,
+      "nonroot": true,
+      "privileged": false,
+      "published_ports_loopback": true
+    }
+  },
+  "scan_details": {
+    "config-scan": [
+      {
+        "scope": "config",
+        "findings": 0,
+        "severity": {},
+        "fixed_available": 0,
+        "fixable_high_critical": [],
+        "misconfigurations": []
+      }
+    ],
+    "image-scan": [
+      {
+        "scope": "os-pkgs",
+        "findings": 0,
+        "severity": {},
+        "fixed_available": 0,
+        "fixable_high_critical": [],
+        "misconfigurations": []
+      },
+      {
+        "scope": "lang-pkgs",
+        "findings": 0,
+        "severity": {},
+        "fixed_available": 0,
+        "fixable_high_critical": [],
+        "misconfigurations": []
+      },
+      {
+        "scope": "lang-pkgs",
+        "findings": 0,
+        "severity": {},
+        "fixed_available": 0,
+        "fixable_high_critical": [],
+        "misconfigurations": []
+      }
+    ]
+  },
+  "coverage": {
+    "covered_lines": 142,
+    "num_statements": 142,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 68,
+    "num_partial_branches": 0,
+    "covered_branches": 68,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+  },
+  "final_resources": {
+    "container": [],
+    "image": [],
+    "network": []
+  },
+  "scan_status": {
+    "archive_sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+    "config": {
+      "exit_code": 0,
+      "findings_by_severity": {},
+      "results": 1,
+      "status": "scanned"
+    },
+    "config_scope": "Dockerfile; SAM template separately validated with sam validate --lint",
+    "image": {
+      "exit_code": 0,
+      "findings_by_severity": {},
+      "results": 3,
+      "status": "scanned"
+    },
+    "policy": "informational findings; unavailable scans explicitly reported",
+    "scanner": "Trivy",
+    "version": "0.77.0"
+  },
+  "unit_tests": {
+    "tests": 154,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "ci_url": "https://github.com/davidkairu1999/053-serverless-api/actions/runs/47228229039",
+  "runtime_environment": "Ubuntu 24.04 GitHub Actions; local Docker emulation, no AWS deployment"
+}

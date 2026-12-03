@@ -5,12 +5,11 @@ accepts API Gateway HTTP API payload version 2.0 and uses integer cents througho
 The application has no third-party Python runtime dependencies and makes no network
 calls. Cloud deployment is outside this laboratory's authorized scope.
 
-**Current evidence:** 142 local tests passed on Python 3.12.2/macOS arm64, with
-100% measured application statement and branch coverage. SAM 1.174.1 template lint
-passed offline. Docker is unavailable on the development Mac; real Lambda RIE and
-SAM HTTP execution remain pending the isolated Linux CI run. The workflow and
-verification scripts are implemented, but their presence is not runtime evidence.
-See [verification](docs/verification.md) for the exact distinction.
+**Verified behavior:** genuine Lambda Runtime Interface Emulator invocations and
+SAM local HTTP routing passed on an isolated Ubuntu GitHub Actions runner. Local
+macOS checks cover the handler and safety harness; the Mac has no Docker engine.
+The exact source-bound results, scan findings and limitations are recorded in
+[verification](docs/verification.md). This is local emulation, with no AWS deployment.
 
 ## API
 

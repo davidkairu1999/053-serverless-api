@@ -3,7 +3,7 @@
   "date": "2026-12-03",
   "platform": "macOS arm64",
   "python": "3.12.2",
-  "tests_passed": 153,
+  "tests_passed": 154,
   "tests_skipped": 0,
   "coverage": {
     "covered_lines": 142,
@@ -53,12 +53,12 @@
     "sam_local_http": "PASS - four actual Linux CI HTTP routes",
     "container_build": "PASS",
     "resource_cleanup": "PASS - containers, networks and owned images absent",
-    "image_scan": "Observed 17 fixable findings; Dockerfile now pins listed OS fixes and removes unused pip; final scan recorded in batch checkpoint",
-    "configuration_scan": "Observed one low missing-healthcheck finding; TCP liveness probe now supplied"
+    "image_scan": "PASS - zero known findings in observed application image scan",
+    "configuration_scan": "PASS - zero Dockerfile findings"
   },
   "publication": {
-    "observed_sha": "132ac1404645fd6da8f91fc223e7bf438b5ef340",
-    "observed_ci_url": "https://github.com/davidkairu1999/053-serverless-api/actions/runs/47226030407",
+    "observed_sha": "d6447d007def83ed08fc4605ecbb51797e0e8b0f",
+    "observed_ci_url": "https://github.com/davidkairu1999/053-serverless-api/actions/runs/47228229039",
     "final_release": "See batch release checkpoint for exact final published SHA and matching run"
   },
   "learning": {
@@ -68,8 +68,8 @@
   },
   "reserved_challenge": "Local DynamoDB-compatible persistence adapter with an isolated emulator; unimplemented.",
   "observed_ci": {
-    "sha": "132ac1404645fd6da8f91fc223e7bf438b5ef340",
-    "url": "https://github.com/davidkairu1999/053-serverless-api/actions/runs/47226030407",
+    "sha": "d6447d007def83ed08fc4605ecbb51797e0e8b0f",
+    "url": "https://github.com/davidkairu1999/053-serverless-api/actions/runs/47228229039",
     "runtime": {
       "project": "053",
       "result": "PASS",
@@ -147,20 +147,14 @@
       "archive_sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
       "config": {
         "exit_code": 0,
-        "findings_by_severity": {
-          "LOW": 1
-        },
+        "findings_by_severity": {},
         "results": 1,
         "status": "scanned"
       },
       "config_scope": "Dockerfile; SAM template separately validated with sam validate --lint",
       "image": {
         "exit_code": 0,
-        "findings_by_severity": {
-          "HIGH": 10,
-          "LOW": 1,
-          "MEDIUM": 6
-        },
+        "findings_by_severity": {},
         "results": 3,
         "status": "scanned"
       },

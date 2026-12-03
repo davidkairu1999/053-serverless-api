@@ -1,10 +1,10 @@
-# Project 053 report — implementation checkpoint
+# Project 053 implementation report
 
-**Result: PARTIAL pending runtime and publication verification.** The source,
-template, local tooling and CI verification workflow are implemented. The local
-Mac has no Docker engine, so real Lambda emulation, SAM HTTP routing, container
-scanning and teardown remain unverified until the isolated Linux workflow runs.
-No final published SHA or successful CI run is asserted in this checkpoint.
+**Result: Implemented and runtime verified on isolated Linux CI; final release metadata
+is recorded in the batch publication checkpoint.** The implementation provides
+actual Lambda RIE invocation and SAM HTTP routing without AWS deployment. Local
+macOS verification separately covers handler logic and tooling; Docker is absent
+on that authoring host.
 
 The application accepts bounded API Gateway HTTP API v2 events and exposes health,
 fictional catalog and quote routes. A standard-library handler separates envelope
@@ -19,7 +19,7 @@ an isolated hash-locked environment with empty owned AWS config, disabled metada
 and telemetry, owned global-state directory, clean Docker client config and a
 tested process-only denial of AWS SDK resource operations.
 
-Observed local results: **153 tests passed**, no skips; application statements
+Observed local results: **154 tests passed**, no skips; application statements
 142/142 and branches 68/68 covered; Ruff lint/format and both pip consistency checks
 passed. SAM 1.174.1 template lint passed. Audits found zero known vulnerabilities
 in 35 locked development packages and 83 locked SAM packages. The synthetic demo
@@ -29,15 +29,17 @@ invalid event versions. These are handler/tooling results, not container evidenc
 The runtime harness requires six real RIE invocations, four real SAM HTTP requests,
 owned-label/nonroot/loopback inspection and scoped cleanup. Its failure-injection
 tests establish that a failed cleanup or SAM shutdown cannot be reported as PASS,
-and failed evidence is still written. Actual runtime results, image/configuration
-scan findings and final resource lists remain pending.
+and failed evidence is still written. The source-bound Linux results and reviewed scan findings are recorded in
+[verification](verification.md); final inventories were empty.
 
 The pinned SAM generated-image build requires a documented, process-local
 compatibility adapter for a nonroot base image: only the verified RAPID build
 instructions run as root, and the final image USER remains 10001:10001. Version,
 generator-source hash, complete instruction shape, and owned image scope are
 checked before adaptation. The real emulator and AWS API-denial guard are
-unchanged; actual nonroot SAM HTTP execution must still pass the next CI run.
+unchanged; actual nonroot SAM HTTP execution passed the source-bound Linux run.
+
+The reviewed Trivy application-image and Dockerfile scans both completed with zero known findings at the recorded scan time. The final destruction inventory contained no owned containers, networks or images.
 
 Documentation: [README](../README.md), [architecture](architecture.md),
 [learning guide](learning-guide.md), [verification](verification.md),
@@ -49,13 +51,9 @@ verified excerpts are selected for publication.
 emulator tests. Unimplemented. Documentation review, personal walkthrough and
 independent change remain pending; the project is not Completed.
 
-**Evidence-based résumé draft, subject to final release verification:** Implemented
-a Python Lambda-compatible fictional quote API with strict HTTP API v2 validation,
-bounded UTF-8/base64 handling and integer-cent arithmetic; verified 142 local tests,
-full measured application statement/branch coverage and credential-isolated SAM
-template validation. Container execution and publication are not yet included in
-this draft's claims. No personal mastery or production cloud operation is claimed.
-
-## Verified runtime evidence
-
-The source-bound Linux run in [verification.md](verification.md) passed genuine Lambda RIE and SAM HTTP routing, including the nonroot build compatibility path and empty final inventories. Final exact-commit publication evidence is maintained in the batch checkpoint. The earlier local-only PARTIAL assessment describes the authoring checkpoint; it is not the final release result. Personal review and the independent persistence challenge remain pending.
+**Evidence-based résumé draft:** Implemented a Python Lambda-compatible quote API
+with strict HTTP API v2 validation, bounded payloads and exact integer-cent
+arithmetic; verified full measured application statement/branch coverage, actual
+Lambda RIE and SAM local HTTP execution, and scoped resource cleanup. This evidence
+supports implementation claims; it does not assert production cloud operation or
+personal mastery.
