@@ -1,10 +1,27 @@
 """Failure injection verifies that teardown cannot turn incomplete runs into PASS."""
 
 import json
+import subprocess
 
 import pytest
 
 from scripts import verify_runtime
+from scripts.runtime import Runtime
+
+
+def test_build_diagnostics_export_only_fixed_classification(monkeypatch):
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda *args, **kwargs: subprocess.CompletedProcess(
+            args, 1, "", "No package matches secret-package from https://private.invalid/token"
+        ),
+    )
+    with pytest.raises(RuntimeError) as error:
+        Runtime().docker("build", ".")
+    assert "requested package absent" in str(error.value)
+    assert "secret-package" not in str(error.value)
+    assert "private.invalid" not in str(error.value)
 
 
 class FakeRuntime:

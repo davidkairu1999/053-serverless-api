@@ -40,8 +40,25 @@ class Runtime:
             timeout=timeout,
         )
         if process.returncode:
+            diagnostics = ""
+            if arguments[0] == "build":
+                # Only fixed classifications leave this process. Package servers may
+                # include environment-specific URLs in otherwise innocuous errors.
+                output = (process.stdout + process.stderr)[-65536:]
+                known = {
+                    "No package matches": "requested package absent from selected repository",
+                    "No match for argument": "requested package absent from selected repository",
+                    "conflicting requests": "package dependency conflict",
+                    "No module named pip": "base image pip unavailable",
+                    "Unknown option": "unsupported package-manager option",
+                    "Could not resolve host": "package server DNS failure",
+                    "SSL peer certificate": "package server TLS failure",
+                }
+                matches = sorted({value for key, value in known.items() if key in output})
+                diagnostics = "; build diagnostics: " + (", ".join(matches) or "unclassified")
             raise RuntimeError(
                 f"Owned Docker operation failed: {arguments[0]} (exit {process.returncode})"
+                + diagnostics
             )
         return process.stdout.strip()
 

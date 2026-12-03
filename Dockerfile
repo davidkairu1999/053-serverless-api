@@ -2,7 +2,7 @@ FROM public.ecr.aws/lambda/python:3.12@sha256:f7d432007df1f8c1091c66b21e8ce39838
 LABEL org.opencontainers.image.title="Project 053 Serverless API" \
       org.opencontainers.image.version="1.0.0" \
       org.opencontainers.image.source="https://github.com/davidkairu1999/053-serverless-api"
-RUN dnf install -y \
+RUN dnf --releasever=2023.12.20261112 install -y \
     rpm-4.16.1.3-29.amzn2023.0.10 \
     rpm-libs-4.16.1.3-29.amzn2023.0.10 \
     sqlite-libs-3.40.0-1.amzn2023.0.9 \
